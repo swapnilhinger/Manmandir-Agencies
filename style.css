@@ -1,0 +1,1134 @@
+/* =========================================================
+   Man Mandir Agencies - style.css
+   One stylesheet for all four pages.
+
+   COLOUR PALETTE (Module 2.4 - colour theory)
+   Main colour (navy, trust):         #1F3A5F
+   Accent colour (saffron, buttons):  #F4A62A
+   Accent hover (darker saffron):     #E08E0B
+   Background (warm off-white):       #FAF7F2
+   Light navy tint (soft sections):   #E8EEF5
+   Text (near black):                 #222222
+   Muted text (grey):                 #5A6472
+   White (cards):                     #FFFFFF
+   Footer navy (darker):              #172C48
+
+   FONTS (Module 2.5 - typography)
+   Headings: "Poppins" (Google Font), fallback Arial, sans-serif
+   Body:     Arial, Helvetica, sans-serif
+   Sizes:    Title 40px (46px on big screens), subheading 24px, body 16px
+
+   LAYOUT: mobile-first. Base styles are for phones,
+   then @media (min-width) rules add columns for bigger screens.
+   ========================================================= */
+
+
+/* ---------- 1. Reset and base ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* padding stays inside the width, so nothing spills sideways */
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #222222;
+    background-color: #FAF7F2;
+    padding-bottom: 64px; /* space for the sticky call bar on phones */
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #1F3A5F;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+p {
+    font-size: 16px;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: #1F3A5F;
+}
+
+/* Text highlight colour when the user selects text */
+::selection {
+    background-color: #F4A62A;
+    color: #1F3A5F;
+}
+
+/* Centred box with a fixed max width, used on every section */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Skip link: hidden above the page until a keyboard user tabs to it */
+.skip-link {
+    position: absolute;
+    top: -80px;
+    left: 12px;
+    z-index: 30;
+    background-color: #F4A62A;
+    color: #1F3A5F;
+    font-weight: 700;
+    padding: 12px 18px;
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+/* Clear focus ring so keyboard users can see where they are */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+    outline: 3px solid #1F3A5F;
+    outline-offset: 2px;
+}
+
+/* On dark backgrounds the ring is saffron instead of navy */
+.navbar a:focus,
+.navbar button:focus,
+.footer a:focus,
+.cta-band a:focus {
+    outline-color: #F4A62A;
+}
+
+
+/* ---------- 2. Navbar (sticky) ---------- */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #1F3A5F;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-name {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.brand-name span {
+    color: #F4A62A;
+}
+
+.menu-toggle {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+    border: 2px solid #F4A62A;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Menu is hidden on phones until the Menu button is tapped */
+.nav-links {
+    display: none;
+    width: 100%;
+    list-style: none;
+    padding-top: 12px;
+}
+
+.nav-links.open {
+    display: block;
+}
+
+.nav-links > li > a {
+    display: block;
+    padding: 12px 10px;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.nav-links > li > a:hover {
+    background-color: #2C4F7C;
+}
+
+/* Current page is highlighted */
+.nav-links > li > a.active {
+    background-color: #F4A62A;
+    color: #1F3A5F;
+}
+
+
+/* ---------- 3. Buttons (call to action) ---------- */
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid #F4A62A;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #F4A62A;
+    color: #1F3A5F;
+}
+
+.btn-primary:hover {
+    background-color: #E08E0B;
+    border-color: #E08E0B;
+}
+
+.btn-outline {
+    background-color: #FFFFFF;
+    color: #1F3A5F;
+    border-color: #1F3A5F;
+}
+
+.btn-outline:hover {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+}
+
+.btn-small {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.btn:active {
+    border-color: #1F3A5F;
+}
+
+/* JavaScript adds this class to hide or show a button */
+.btn.hidden {
+    display: none;
+}
+
+
+/* ---------- 4. Hero section (home page) ---------- */
+
+.hero {
+    background-color: #E8EEF5;
+    padding: 40px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.kicker {
+    display: inline-block;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #FFFFFF;
+    color: #1F3A5F;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    margin-bottom: 14px;
+}
+
+.hero-line {
+    max-width: 540px;
+    color: #5A6472;
+    margin-bottom: 24px;
+}
+
+.hero-image img {
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgb(200, 209, 222);
+}
+
+
+/* ---------- 5. Page header (About, Products, Contact) ---------- */
+
+.page-header {
+    background-color: #E8EEF5;
+    padding: 40px 0;
+}
+
+.page-header h1 {
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    max-width: 540px;
+    color: #5A6472;
+}
+
+
+/* ---------- 6. General sections ---------- */
+
+.section {
+    padding: 48px 0;
+}
+
+.section-white {
+    background-color: #FFFFFF;
+}
+
+.section-title {
+    margin-bottom: 8px;
+}
+
+/* The paragraph right after a section title (adjacent sibling selector) */
+.section-title + p {
+    max-width: 540px;
+    color: #5A6472;
+    margin-bottom: 24px;
+}
+
+
+/* ---------- 7. Trust strip ---------- */
+
+.trust-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.trust-item {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 16px 10px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgb(221, 226, 234);
+}
+
+.trust-item strong {
+    display: block;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 20px;
+    color: #1F3A5F;
+}
+
+.trust-item span {
+    font-size: 14px;
+    color: #5A6472;
+}
+
+
+/* ---------- 8. Category tiles ---------- */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.category-card {
+    display: block;
+    background-color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgb(221, 226, 234);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+    border-color: #F4A62A;
+    box-shadow: 0 8px 22px rgb(200, 209, 222);
+}
+
+.category-card img {
+    border-radius: 10px 10px 0 0;
+}
+
+.category-card span {
+    display: block;
+    padding: 12px;
+    font-weight: 700;
+    color: #1F3A5F;
+    text-align: center;
+}
+
+
+/* ---------- 9. Brand chips ---------- */
+
+.brand-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.brand-list li {
+    background-color: #FFFFFF;
+    border: 2px solid #1F3A5F;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
+    color: #1F3A5F;
+}
+
+
+/* ---------- 10. Feature cards (why choose us) ---------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.feature-card {
+    background-color: #FFFFFF;
+    border-top: 4px solid #F4A62A;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgb(221, 226, 234);
+    transition: box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    box-shadow: 0 8px 22px rgb(200, 209, 222);
+}
+
+.feature-card h3 {
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    color: #5A6472;
+}
+
+
+/* ---------- 11. Photo slider ---------- */
+
+.slider,
+.slider-dots,
+.slider-controls {
+    max-width: 800px;
+}
+
+.slide {
+    display: none;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slide img {
+    border-radius: 12px;
+}
+
+.slide-caption {
+    margin-top: 10px;
+    font-weight: 700;
+    color: #1F3A5F;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.slider-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.dot {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #1F3A5F;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    cursor: pointer;
+}
+
+.dot.active {
+    background-color: #F4A62A;
+}
+
+
+/* ---------- 12. Call-to-action band ---------- */
+
+.cta-band {
+    background-color: #1F3A5F;
+    padding: 48px 0;
+    text-align: center;
+}
+
+.cta-band h2 {
+    color: #FFFFFF;
+    margin-bottom: 10px;
+}
+
+.cta-band p {
+    color: #E8EEF5;
+    max-width: 540px;
+    margin: 0 auto 24px auto;
+}
+
+.cta-band .button-row {
+    justify-content: center;
+}
+
+
+/* ---------- 13. About page ---------- */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.story p {
+    max-width: 540px;
+    margin-bottom: 14px;
+}
+
+/* Big first letter on the story paragraph (pseudo-element + float) */
+.story-lead::first-letter {
+    float: left;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1;
+    color: #E08E0B;
+    margin-right: 8px;
+}
+
+.about-photo img {
+    border-radius: 12px;
+}
+
+.about-photo p {
+    font-size: 14px;
+    color: #5A6472;
+    margin-top: 8px;
+}
+
+.simple-list {
+    padding-left: 22px;
+}
+
+.simple-list li {
+    margin-bottom: 8px;
+}
+
+.steps {
+    padding-left: 22px;
+}
+
+.steps li {
+    background-color: #FFFFFF;
+    border-left: 4px solid #F4A62A;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgb(221, 226, 234);
+}
+
+.steps li strong {
+    color: #1F3A5F;
+}
+
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    font-size: 15px;
+}
+
+.details-table th,
+.details-table td {
+    border: 1px solid #DDE3EB;
+    padding: 12px;
+    text-align: left;
+}
+
+.details-table th {
+    width: 40%;
+    color: #1F3A5F;
+}
+
+/* Every second row gets a light shade */
+.details-table tr:nth-of-type(even) {
+    background-color: #F5F8FB;
+}
+
+
+/* ---------- 14. Products page ---------- */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.filter-btn {
+    background-color: #FFFFFF;
+    color: #1F3A5F;
+    border: 2px solid #1F3A5F;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+}
+
+.search-row {
+    max-width: 420px;
+    margin-bottom: 16px;
+}
+
+.search-row label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.no-results {
+    display: none;
+    background-color: #FFFFFF;
+    border-left: 4px solid #F4A62A;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.no-results.show {
+    display: block;
+}
+
+.result-count {
+    font-size: 14px;
+    color: #5A6472;
+    margin-bottom: 16px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgb(221, 226, 234);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    border-color: #F4A62A;
+    box-shadow: 0 8px 22px rgb(200, 209, 222);
+}
+
+/* JavaScript adds "hidden" to cards that don't match the filter */
+.product-card.hidden {
+    display: none;
+}
+
+.product-card img {
+    border-radius: 10px 10px 0 0;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 12px;
+}
+
+.product-brand {
+    font-size: 14px;
+    font-weight: 700;
+    color: #9A5B00;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin: 4px 0 6px 0;
+}
+
+.product-detail {
+    flex-grow: 1;
+    font-size: 14px;
+    color: #5A6472;
+    margin-bottom: 12px;
+}
+
+
+/* ---------- 15. Contact page ---------- */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.info-card,
+.form-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgb(221, 226, 234);
+}
+
+.info-card h2,
+.form-card h2 {
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    margin: 20px 0 10px 0;
+}
+
+.info-card .btn {
+    margin: 8px 0 12px 0;
+}
+
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #E8EEF5;
+}
+
+.info-list li strong {
+    display: block;
+    color: #1F3A5F;
+}
+
+.hours-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.hours-table td {
+    border: 1px solid #DDE3EB;
+    padding: 10px;
+}
+
+.form-card > p {
+    color: #5A6472;
+    margin-bottom: 18px;
+}
+
+.form-row {
+    margin-bottom: 16px;
+}
+
+.form-row label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.text-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 2px solid #C9D3E0;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+}
+
+.text-input:hover {
+    border-color: #1F3A5F;
+}
+
+.check-group {
+    border: none;
+}
+
+.check-group legend {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.check-group label {
+    display: inline-block;
+    font-weight: 400;
+    margin: 0 16px 8px 0;
+}
+
+.optional {
+    font-weight: 400;
+    color: #5A6472;
+}
+
+.error-text {
+    display: none;
+    color: #B42318;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.error-text.show {
+    display: block;
+}
+
+.form-message {
+    display: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 14px;
+}
+
+.form-message.success {
+    display: block;
+    background-color: #E6F4EA;
+    color: #1E6B34;
+}
+
+.form-message.error {
+    display: block;
+    background-color: #FDECEA;
+    color: #B42318;
+}
+
+.small-note {
+    font-size: 14px;
+    color: #5A6472;
+    margin-top: 12px;
+}
+
+
+/* ---------- 15b. FAQ (contact page) ---------- */
+
+.faq-list {
+    max-width: 760px;
+}
+
+.faq-item {
+    border-bottom: 1px solid #DDE3EB;
+}
+
+.faq-item h3 {
+    font-size: 16px;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 4px;
+    background-color: #FFFFFF;
+    border: none;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1F3A5F;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-question:hover {
+    color: #9A5B00;
+}
+
+.faq-sign {
+    font-size: 24px;
+    line-height: 1;
+    color: #E08E0B;
+}
+
+.faq-answer {
+    max-width: 640px;
+    padding: 0 4px 16px 4px;
+    color: #5A6472;
+}
+
+/* JavaScript adds "closed" to hide an answer */
+.faq-answer.closed {
+    display: none;
+}
+
+
+/* ---------- 16. Footer ---------- */
+
+.footer {
+    background-color: #172C48;
+    color: #D6DEE8;
+    padding: 40px 0 20px 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.footer-title {
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.footer a {
+    color: #FFFFFF;
+    transition: color 0.2s;
+}
+
+.footer a:hover {
+    color: #F4A62A;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2C4F7C;
+    margin-top: 24px;
+    padding-top: 16px;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+}
+
+
+/* ---------- 17. Sticky call bar (phones only) ---------- */
+
+.mobile-cta-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    background-color: #FFFFFF;
+    box-shadow: 0 -2px 10px rgb(200, 209, 222);
+}
+
+.mobile-cta-bar a {
+    flex: 1;
+    padding: 16px 4px;
+    text-align: center;
+    font-weight: 700;
+    color: #1F3A5F;
+    text-decoration: none;
+}
+
+/* Round WhatsApp button for laptops (hidden on phones, see media query) */
+.floating-whatsapp {
+    display: none;
+}
+
+/* A thin line between the three links (adjacent sibling selector) */
+.mobile-cta-bar a + a {
+    border-left: 1px solid #E8EEF5;
+}
+
+.mobile-cta-bar a.cta-whatsapp {
+    background-color: #F4A62A;
+}
+
+
+/* =========================================================
+   RESPONSIVE: bigger screens (mobile-first, min-width)
+   ========================================================= */
+
+/* Large phones and small tablets */
+@media (min-width: 600px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablets and up */
+@media (min-width: 768px) {
+    body {
+        padding-bottom: 0;
+    }
+
+    .mobile-cta-bar {
+        display: none;
+    }
+
+    .floating-whatsapp {
+        display: block;
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 20;
+        background-color: #F4A62A;
+        color: #1F3A5F;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 14px 22px;
+        border-radius: 30px;
+        box-shadow: 0 6px 18px rgb(150, 160, 175);
+        transition: background-color 0.2s;
+    }
+
+    .floating-whatsapp:hover {
+        background-color: #E08E0B;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        width: auto;
+        gap: 6px;
+        padding-top: 0;
+    }
+
+    .nav-links > li > a {
+        padding: 8px 14px;
+    }
+
+    .hero {
+        padding: 64px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+    }
+
+    .page-header {
+        padding: 56px 0;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .trust-strip {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr 1.2fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1.4fr;
+    }
+}
+
+/* Laptops and desktops */
+@media (min-width: 1024px) {
+    h1 {
+        font-size: 46px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+/* People who turn on "reduce motion" in their phone or computer settings
+   get no hover animations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none;
+    }
+}

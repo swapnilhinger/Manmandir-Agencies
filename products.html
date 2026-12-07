@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vests, T-shirts, hoodies, lowers and kids wear from brands like Amul Macho, Sporto and Essa, wholesale in Udaipur.">
+    <title>Products | Man Mandir Agencies, Udaipur</title>
+    <!-- Google Font for headings -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+    <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ===== Navbar (same on every page) ===== -->
+    <header class="navbar">
+        <nav class="nav-container" aria-label="Main menu">
+            <a href="index.html" class="brand-name">Man Mandir <span>Agencies</span></a>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">&#9776; Menu</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html" class="active" aria-current="page">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ===== Page header ===== -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Our Products</h1>
+                <p>Wholesale only. Rates change with brand schemes, so ask us for today's rate.</p>
+            </div>
+        </section>
+
+        <!-- ===== Search, filter buttons and product grid (JavaScript in script.js) ===== -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Browse the Range</h2>
+                <p>Search by name, or tap a button to see one type of product.</p>
+                <div class="search-row">
+                    <label for="product-search">Search products (for example: vest, hoodie, Essa)</label>
+                    <input type="text" id="product-search" class="text-input" maxlength="40">
+                </div>
+                <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter products by type">
+                    <button type="button" class="filter-btn active" value="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" value="vests" aria-pressed="false">Vests</button>
+                    <button type="button" class="filter-btn" value="tshirts" aria-pressed="false">T-shirts</button>
+                    <button type="button" class="filter-btn" value="lowers" aria-pressed="false">Lowers &amp; Hoodies</button>
+                    <button type="button" class="filter-btn" value="kids" aria-pressed="false">Kids</button>
+                </div>
+                <p class="result-count" id="result-count" aria-live="polite">Showing 10 products</p>
+                <p class="no-results" id="no-results">No products match that. Try another word, or <a href="contact.html">ask us</a> what we have.</p>
+                <div class="product-grid">
+                    <article class="product-card vests">
+                        <img src="images/product-sporto-gym-vest.webp" alt="Illustration of a charcoal gym vest with saffron trim" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Sporto</p>
+                            <h3>Sporto Gym Vest</h3>
+                            <p class="product-detail">Sleeveless gym vest for men</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Sporto%20Gym%20Vest." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card vests">
+                        <img src="images/product-sporto-mega-vest.webp" alt="Illustration of a grey sleeveless vest" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Sporto</p>
+                            <h3>Sporto Mega Vest</h3>
+                            <p class="product-detail">Everyday vest for men</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Sporto%20Mega%20Vest." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card vests">
+                        <img src="images/product-amul-comfy-vest.webp" alt="Illustration of a white cotton vest" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Amul Comfy</p>
+                            <h3>Amul Comfy White Vest</h3>
+                            <p class="product-detail">Cotton sleeveless vest in white</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Amul%20Comfy%20White%20Vest." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card vests">
+                        <img src="images/product-macho-vest.webp" alt="Illustration of a navy sleeveless vest" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Macho</p>
+                            <h3>Macho Sleeveless Vest</h3>
+                            <p class="product-detail">Regular-fit sleeveless vest</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Macho%20Sleeveless%20Vest." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card tshirts">
+                        <img src="images/product-essa-collar-tshirt.webp" alt="Illustration of a maroon collar T-shirt" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Essa</p>
+                            <h3>Essa Collar T&#8209;shirt</h3>
+                            <p class="product-detail">Collar T-shirt for men</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Essa%20Collar%20T-shirt." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card tshirts">
+                        <img src="images/product-essa-round-tshirt.webp" alt="Illustration of a mustard yellow T-shirt" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Essa</p>
+                            <h3>Essa 2.0 T&#8209;shirt</h3>
+                            <p class="product-detail">Everyday T-shirt for men</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Essa%202.0%20T-shirt." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card tshirts">
+                        <img src="images/product-essa-ladies-tshirt.webp" alt="Illustration of a coral ladies T-shirt" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Essa</p>
+                            <h3>Essa Ladies T&#8209;shirt</h3>
+                            <p class="product-detail">T-shirt for women</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Essa%20Ladies%20T-shirt." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card lowers">
+                        <img src="images/product-essa-hoodie.webp" alt="Illustration of a slate blue hoodie" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Essa</p>
+                            <h3>Essa Men's Hoodie</h3>
+                            <p class="product-detail">Winter hoodie for men</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Essa%20Men%27s%20Hoodie." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card lowers">
+                        <img src="images/product-essa-ladies-lower.webp" alt="Illustration of a charcoal lower with pink side stripes" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Essa</p>
+                            <h3>Essa Ladies Lower</h3>
+                            <p class="product-detail">Comfortable lower for women</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Essa%20Ladies%20Lower." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                    <article class="product-card tshirts kids">
+                        <img src="images/product-essa-kids-tshirt.webp" alt="Illustration of a yellow striped kids T-shirt" width="600" height="750">
+                        <div class="product-info">
+                            <p class="product-brand">Essa</p>
+                            <h3>Essa Kids T&#8209;shirt</h3>
+                            <p class="product-detail">T-shirt for boys and girls</p>
+                            <a href="https://wa.me/919414158846?text=Hello%2C%20please%20share%20today%27s%20wholesale%20rate%20for%20Essa%20Kids%20T-shirt." class="btn btn-primary btn-small">Ask Rate on WhatsApp</a>
+                        </div>
+                    </article>
+                </div>
+                <p class="small-note">Pictures are illustrations for representation. Visit the shop to see the actual packs.</p>
+            </div>
+        </section>
+
+        <!-- ===== Brands ===== -->
+        <section class="section section-white">
+            <div class="container">
+                <h2 class="section-title">Brands We Supply</h2>
+                <p>Ask about this month's schemes on any brand.</p>
+                <ul class="brand-list">
+                    <li>Amul Macho</li>
+                    <li>Sporto</li>
+                    <li>Essa</li>
+                    <li>Zoiro</li>
+                    <li>Sebon</li>
+                    <li>Master Piece</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== Call-to-action band ===== -->
+        <section class="cta-band">
+            <div class="container">
+                <h2>See It All at Our Shop</h2>
+                <p>Our shelves carry more than we can show here. Walk in Monday to Saturday, 10 AM to 9 PM.</p>
+                <div class="button-row">
+                    <a href="https://share.google/hGZwjBFf1hkDw92ch" class="btn btn-primary">Visit Our Shop</a>
+                    <a href="https://wa.me/919414158846?text=Hello%2C%20I%20have%20a%20retail%20shop%20and%20want%20to%20know%20your%20wholesale%20rates." class="btn btn-outline">WhatsApp Us</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer (same on every page) ===== -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h2 class="footer-title">Man Mandir Agencies</h2>
+                <p>Wholesale vests, T-shirts and readymade wear for Udaipur's retailers since 1985.</p>
+            </div>
+            <div>
+                <h2 class="footer-title">Quick Links</h2>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="footer-title">Contact</h2>
+                <p>1-2, Near State Bank ATM, BSNL Road,<br>Hiran Magri Sector 3, Udaipur 313001</p>
+                <p><a href="tel:+912942465846">0294-2465846</a> &middot; <a href="https://wa.me/919414158846">WhatsApp 94141-58846</a></p>
+                <p><a href="mailto:manmandiragencies@gmail.com">manmandiragencies@gmail.com</a></p>
+                <p>Mon&ndash;Sat 10 AM &ndash; 9 PM &middot; Sunday closed</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>GSTIN 08AADPH7923C1ZZ &middot; <a href="https://www.justdial.com/jdmart/Udaipur-Rajasthan/Man-Mandir-Agencies-Near-BSNL-Office-Hiran-Magri/9999PX294-X294-150715140153-W6T2_BZDET/catalogue">Find us on JustDial</a></p>
+            <p>&copy; 2026 Man Mandir Agencies. Website by Swapnil Hinger. Illustrations made for this website.</p>
+            <p><a href="#top">Back to top &#8593;</a></p>
+        </div>
+    </footer>
+
+    <!-- ===== WhatsApp button (laptops) and quick contact bar (phones) ===== -->
+    <a href="https://wa.me/919414158846?text=Hello%2C%20I%20have%20a%20retail%20shop%20and%20want%20to%20know%20your%20wholesale%20rates." class="floating-whatsapp">WhatsApp Us</a>
+
+    <nav class="mobile-cta-bar" aria-label="Quick contact">
+        <a href="tel:+912942465846">Call</a>
+        <a href="https://wa.me/919414158846?text=Hello%2C%20I%20have%20a%20retail%20shop%20and%20want%20to%20know%20your%20wholesale%20rates." class="cta-whatsapp">WhatsApp</a>
+        <a href="https://share.google/hGZwjBFf1hkDw92ch">Directions</a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
